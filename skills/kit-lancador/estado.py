@@ -28,6 +28,11 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+# No Windows o console vem em cp1252 e quebra nos acentos/emoji da saída (UnicodeEncodeError).
+for _fluxo in (sys.stdout, sys.stderr):
+    if hasattr(_fluxo, "reconfigure"):
+        _fluxo.reconfigure(encoding="utf-8")
+
 SCHEMA_VERSION = 1
 HOME = Path.home()
 STATE_DIR = HOME / ".kit-lancador"
